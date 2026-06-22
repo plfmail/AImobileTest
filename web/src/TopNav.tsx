@@ -57,6 +57,12 @@ const TopNav: React.FC = () => {
           <NavLink to="/settings" className={({ isActive }) => isActive ? `${styles.link} ${styles.active}` : styles.link}>
             {t('nav.settings')}
           </NavLink>
+          <NavLink to="/users" className={({ isActive }) => isActive ? `${styles.link} ${styles.active}` : styles.link}>
+            {t('nav.users')}
+          </NavLink>
+          <NavLink to="/scripts" className={({ isActive }) => isActive ? `${styles.link} ${styles.active}` : styles.link}>
+            {t('nav.scripts')}
+          </NavLink>
           <NavLink to="/about" className={({ isActive }) => isActive ? `${styles.link} ${styles.active}` : styles.link}>
             {t('nav.about')}
           </NavLink>

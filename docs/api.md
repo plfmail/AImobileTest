@@ -96,7 +96,7 @@ Updates the agent's runtime configuration. Survives until the JVM restarts.
 
 | Field | Type | Default | Description |
 |---|---|---|---|
-| `executorInfoId` | string | `"Gemini3Pro"` | Case-sensitive. One of: `Opus47`, `DeepSeekV4Flash`, `Gemini3Pro`, `GPT52Pro`, `QWEN36B`, `Llama4`, `Grok8BExecutor` |
+| `executorInfoId` | string | `"DeepSeekV4Flash"` | Case-sensitive. One of: `Opus47`, `DeepSeekV4Flash`, `Gemini3Pro`, `GPT52Pro`, `QWEN36B`, `Llama4`, `Grok8BExecutor` |
 | `llmTemperature` | double | `0.0` | Forwarded to `LLMParams.temperature`. `0` = deterministic |
 | `maxAgentIterations` | int | `50` | Hard cap on agent reasoning steps before it gives up |
 | `logTokensConsumption` | boolean | `false` | Currently a config flag only — wire-up TBD |
@@ -142,15 +142,14 @@ curl -X POST http://localhost:8080/config \
 
 ## Calling the API from the frontend
 
-In development, the frontend hits `/api/run-test` and `/api/config`. Vite proxies them to `http://localhost:8080` and rewrites the `/api` prefix — see [web/vite.config.ts](../web/vite.config.ts):
+In development, the frontend hits `/api/run-test` and `/api/config`. Vite proxies them to `http://localhost:8080` preserving the `/api` prefix — see [web/vite.config.ts](../web/vite.config.ts):
 
 ```ts
 server: {
   proxy: {
     '/api': {
       target: 'http://localhost:8080',
-      changeOrigin: true,
-      rewrite: (path) => path.replace(/^\/api/, '')
+      changeOrigin: true
     }
   }
 }

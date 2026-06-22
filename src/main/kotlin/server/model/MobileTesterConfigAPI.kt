@@ -12,7 +12,7 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class MobileTesterConfigAPI(
-    var executorInfoId: String = "Gemini3Pro",
+    var executorInfoId: String = "DeepSeekV4Flash",
     var llmTemperature: Double = 0.0,
     var maxAgentIterations: Int = 50,
     var logTokensConsumption: Boolean = false,

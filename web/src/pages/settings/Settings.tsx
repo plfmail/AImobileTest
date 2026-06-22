@@ -44,7 +44,7 @@ const Settings: React.FC = () => {
     }
   }, []);
 
-  const handleSave = async () => {
+    const handleSave = async () => {
     const settings = {
       executorInfoId,
       llmTemperature,
@@ -52,8 +52,6 @@ const Settings: React.FC = () => {
       logsEnabled,
       screenshotsEnabled,
       recordingEnabled,
-      apiBaseUrl,
-      packageName,
     };
 
     // Save to localStorage
@@ -67,11 +65,16 @@ const Settings: React.FC = () => {
     localStorage.setItem('packageName', packageName);
 
     try {
+      const token = localStorage.getItem('authToken');
+      const headers: Record<string, string> = {
+        'Content-Type': 'application/json',
+      };
+      if (token) {
+        headers['Authorization'] = `Bearer ${token}`;
+      }
       const response = await fetch('/api/config', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers,
         body: JSON.stringify(settings),
       });
 

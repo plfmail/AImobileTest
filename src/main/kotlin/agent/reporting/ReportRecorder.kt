@@ -39,9 +39,8 @@ data class ReportManifest(
 )
 
 object ReportRecorder {
-    private val dotenv = dotenv()
-    private val homePath: String = dotenv["HOME_PATH"]
-        ?: error("HOME_PATH is not set")
+    private val dotenv = dotenv { ignoreIfMissing = true; ignoreIfMalformed = true }
+    private val homePath: String = System.getenv("HOME_PATH") ?: dotenv["HOME_PATH"] ?: "/app/output"
 
     private val json = Json { prettyPrint = true; encodeDefaults = true }
     private val tsFmt = DateTimeFormatter.ofPattern("HH:mm:ss.SSS").withZone(ZoneId.systemDefault())

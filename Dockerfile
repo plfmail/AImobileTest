@@ -45,7 +45,10 @@ FROM eclipse-temurin:21-jre-jammy
 WORKDIR /app
 
 # Install ADB client for communication with the host's ADB server via TCP
-RUN apt-get update && \
+RUN echo 'deb https://mirrors.aliyun.com/ubuntu jammy main restricted universe multiverse' > /etc/apt/sources.list && \
+    echo 'deb https://mirrors.aliyun.com/ubuntu jammy-updates main restricted universe multiverse' >> /etc/apt/sources.list && \
+    echo 'deb https://mirrors.aliyun.com/ubuntu jammy-security main restricted universe multiverse' >> /etc/apt/sources.list && \
+    apt-get update && \
     apt-get install -y --no-install-recommends android-tools-adb && \
     rm -rf /var/lib/apt/lists/*
 
@@ -54,6 +57,6 @@ COPY --from=backend-builder /app/build/install/mobile-tester-agent/ ./
 # Directory for screenshots / recordings pulled from devices
 RUN mkdir -p /app/output
 
-EXPOSE 8080
+EXPOSE 3006
 
 ENTRYPOINT ["./bin/mobile-tester-agent"]

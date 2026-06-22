@@ -44,6 +44,9 @@ dependencies {
     implementation("ai.koog:prompt-executor-openrouter-client:$koog_beta_version")
 
     implementation("io.github.cdimascio:dotenv-kotlin:$dotenv_kotlin_version")
+    implementation("com.auth0:java-jwt:4.5.0")
+    implementation("com.fasterxml.jackson.module:jackson-module-kotlin:2.17.0")
+    implementation("redis.clients:jedis:5.1.0")
 
     testImplementation(kotlin("test"))
     testImplementation("io.ktor:ktor-server-test-host:$ktor_version")

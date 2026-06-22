@@ -1,30 +1,37 @@
 import { useState, useEffect } from 'react';
-import { db } from '../../firebase';
-import {
-  collection,
-  addDoc,
-  updateDoc,
-  deleteDoc,
-  doc,
-  onSnapshot,
-} from 'firebase/firestore';
 import axios from 'axios';
 import styles from './Home.module.css';
 import { useLanguage } from '../../i18n/useLanguage';
+
+interface TestStep {
+  id: number;
+  description: string;
+}
 
 interface TestScenario {
   id: string;
   name: string;
   goal: string;
-  steps: { id: number; description: string }[];
-  createdAt: Date;
-  updatedAt: Date;
+  steps: TestStep[];
+  platform: string;
+  status: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+interface ScenarioListResponse {
+  code: number;
+  msg: string;
+  data: {
+    scenarios: TestScenario[];
+    total: number;
+  };
 }
 
 function Home() {
   const { t } = useLanguage();
   const [testGoal, setTestGoal] = useState('');
-  const [steps, setSteps] = useState<{ id: number; description: string }[]>([]);
+  const [steps, setSteps] = useState<TestStep[]>([]);
   const [editingStepId, setEditingStepId] = useState<number | null>(null);
   const [editingStepDescription, setEditingStepDescription] = useState('');
   const [newStepDescription, setNewStepDescription] = useState('');
@@ -32,12 +39,11 @@ function Home() {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
-  
-  // New state for scenario management
+
   const [scenarios, setScenarios] = useState<TestScenario[]>([]);
   const [currentScenarioId, setCurrentScenarioId] = useState<string | null>(null);
   const [editorVisible, setEditorVisible] = useState(false);
-  // Removed scenarioName and showSaveDialog state
+  const [loadingScenarios, setLoadingScenarios] = useState(false);
 
   const handleAddStep = () => {
     if (newStepDescription.trim() !== '') {
@@ -77,60 +83,58 @@ function Home() {
     setEditingStepDescription('');
   };
 
-  // Firestore CRUD
-  const scenariosCollection = collection(db, 'testScenarios');
+  const fetchScenarios = async () => {
+    setLoadingScenarios(true);
+    try {
+      const response = await axios.get<ScenarioListResponse>('/api/scenarios');
+      if (response.data.code === 200) {
+        setScenarios(response.data.data.scenarios);
+      }
+    } catch (err) {
+      console.error('Failed to fetch scenarios:', err);
+    } finally {
+      setLoadingScenarios(false);
+    }
+  };
 
   useEffect(() => {
-    // Real-time listener for scenarios
-    const unsubscribe = onSnapshot(scenariosCollection, (snapshot) => {
-      const scenarioList: TestScenario[] = snapshot.docs.map(docSnap => {
-        const data = docSnap.data();
-        return {
-          id: docSnap.id,
-          name: data.name,
-          goal: data.goal,
-          steps: data.steps,
-          createdAt: data.createdAt ? new Date(data.createdAt.seconds * 1000) : new Date(),
-          updatedAt: data.updatedAt ? new Date(data.updatedAt.seconds * 1000) : new Date(),
-        };
-      });
-      setScenarios(scenarioList);
-    });
-    return () => unsubscribe();
+    fetchScenarios();
   }, []);
 
-  // Auto-save logic
-  useEffect(() => {
+  const saveScenario = async () => {
     if (!testGoal.trim() && steps.length === 0) return;
-    const autoSave = async () => {
-      const now = new Date();
-      try {
-        if (currentScenarioId) {
-          const scenarioRef = doc(db, 'testScenarios', currentScenarioId);
-          await updateDoc(scenarioRef, {
-            name: testGoal,
-            goal: testGoal,
-            steps: [...steps],
-            updatedAt: now,
-          });
-        } else if (testGoal.trim() && steps.length > 0) {
-          const docRef = await addDoc(scenariosCollection, {
-            name: testGoal,
-            goal: testGoal,
-            steps: [...steps],
-            createdAt: now,
-            updatedAt: now,
-          });
-          setCurrentScenarioId(docRef.id);
+
+    try {
+      const payload = {
+        name: testGoal.trim(),
+        goal: testGoal.trim(),
+        steps: steps,
+        platform: 'android',
+        status: 'active',
+        userId: ''
+      };
+
+      if (currentScenarioId) {
+        await axios.put(`/api/scenarios/${currentScenarioId}`, payload);
+      } else if (testGoal.trim() && steps.length > 0) {
+        const response = await axios.post('/api/scenarios', payload);
+        if (response.data.code === 200 && response.data.data) {
+          setCurrentScenarioId(response.data.data.id);
         }
-        setError(null);
-      } catch (err) {
-        setError(t('home.errAutoSave'));
-        setSuccess(null);
       }
-    };
-    autoSave();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+      fetchScenarios();
+      setError(null);
+    } catch (err) {
+      console.error('Failed to save scenario:', err);
+      setError(t('home.errAutoSave'));
+    }
+  };
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      saveScenario();
+    }, 1000);
+    return () => clearTimeout(timer);
   }, [testGoal, steps]);
 
   const handleLoadScenario = (scenario: TestScenario) => {
@@ -154,10 +158,11 @@ function Home() {
 
   const handleDeleteScenario = async (scenarioId: string) => {
     try {
-      await deleteDoc(doc(db, 'testScenarios', scenarioId));
+      await axios.delete(`/api/scenarios/${scenarioId}`);
       if (currentScenarioId === scenarioId) {
         handleNewScenario();
       }
+      fetchScenarios();
       setError(null);
       setSuccess(t('home.scenarioRemoved'));
       setTimeout(() => setSuccess(null), 3000);
@@ -166,8 +171,6 @@ function Home() {
       setSuccess(null);
     }
   };
-
-  // Remove openSaveDialog, saving is now direct
 
   const handleStopTest = async () => {
     try {
@@ -207,18 +210,17 @@ function Home() {
         steps: steps.map(step => step.description),
       };
 
-      let url = '/api/run-test';
-      const response = await axios.post(url, payload, {
+      const response = await axios.post('/api/run-test', payload, {
         headers: {
           'Content-Type': 'application/json',
         },
-        timeout: 3 * 60_000, // 3 minutes timeout
-        withCredentials: false, // Explicitly disable credentials for CORS
+        timeout: 3 * 60_000,
+        withCredentials: false,
       });
 
       console.log('Test execution response:', response.data);
-  setSuccess(t('home.testSuccess'));
-  setTimeout(() => setSuccess(null), 4000);
+      setSuccess(t('home.testSuccess'));
+      setTimeout(() => setSuccess(null), 4000);
     } catch (err) {
       console.error('Test execution failed:', err);
 
@@ -266,14 +268,15 @@ function Home() {
     <div className={styles.container}>
       <h1>{t('home.title')}</h1>
       <div className={styles.mainLayout}>
-        {/* Left Panel - Scenarios List */}
         <div className={styles.leftPanel}>
           <div className={styles.panelTitle}>
             <span className="icon">📋</span>{t('home.testScenarios')}
           </div>
 
           <div className={styles.scenarioList}>
-            {scenarios.length === 0 ? (
+            {loadingScenarios ? (
+              <div className={styles.emptyScenarios}>Loading...</div>
+            ) : scenarios.length === 0 ? (
               <div className={styles.emptyScenarios}>
                 <span className="icon">📝</span>
                 <div>{t('home.noScenarios')}</div>
@@ -282,8 +285,8 @@ function Home() {
               <>
                 <h3>{t('home.savedScenarios', { count: scenarios.length })}</h3>
                 {scenarios.map((scenario) => (
-                  <div 
-                    key={scenario.id} 
+                  <div
+                    key={scenario.id}
                     className={`${styles.scenarioItem} ${scenario.id === currentScenarioId ? styles.active : ''}`}
                     onClick={() => handleLoadScenario(scenario)}
                   >
@@ -291,11 +294,11 @@ function Home() {
                       <div className={styles.scenarioTitle}>{scenario.name}</div>
                       <div className={styles.scenarioDetails}>
                         {t('home.stepsCount', { count: scenario.steps.length })}<br/>
-                        {t('home.updated', { date: scenario.updatedAt.toLocaleDateString() })}
+                        {t('home.updated', { date: new Date(scenario.updatedAt).toLocaleDateString() })}
                       </div>
                     </div>
                     <div className={styles.scenarioActions}>
-                      <button 
+                      <button
                         className={`${styles.button} ${styles.btnSmall} ${styles.btnDanger}`}
                         onClick={(e) => {
                           e.stopPropagation();
@@ -322,7 +325,6 @@ function Home() {
           </div>
         </div>
 
-        {/* Right Panel - Scenario Editor */}
         <div className={styles.rightPanel}>
           {!editorVisible && !currentScenarioId && !testGoal.trim() && steps.length === 0 ? (
             <div className={styles.welcomeState}>
@@ -458,8 +460,6 @@ function Home() {
           )}
         </div>
       </div>
-
-  {/* Removed Save Dialog modal */}
     </div>
   );
 }
