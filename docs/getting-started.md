@@ -31,7 +31,7 @@ If the device shows `offline`, run `adb kill-server && adb start-server`. The ba
 
 ```bash
 git clone https://github.com/plfmail/AImobileTest.git
-cd mobile-tester-agent
+cd AImobileTest
 ```
 
 Create a `.env` at the project root (loaded automatically by [dotenv-kotlin](https://github.com/cdimascio/dotenv-kotlin)):
