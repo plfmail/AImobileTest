@@ -10,7 +10,7 @@ The **Mobile Tester Agent** is an AI-powered mobile test automation system cover
 | **iOS** | Physical devices and simulators |
 | **React Native** | Cross-platform RN apps running on either Android or iOS |
 
-> Reference write-up: *[Building an Agentic AI Mobile Tester with Koog and Kotlin](https://maikotrindade.com/ai/kotlin/android/development/agents/2025/08/19/building-agentic-ai-mobile-tester-koog-kotlin.html)* — the original blog post that inspired this project.
+> Reference write-up: *[Building an Agentic AI Mobile Tester with Koog and Kotlin](https://www.cnblogs.com/panlifeng/p/20679844)* — the original blog post that inspired this project.
 
 ---
 

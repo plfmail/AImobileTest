@@ -10,7 +10,7 @@ plugins {
     id("io.ktor.plugin") version "3.1.3"
 }
 
-group = "io.github.maikotrindade"
+group = "io.github.plfmail"
 version = "0.0.1"
 
 application {

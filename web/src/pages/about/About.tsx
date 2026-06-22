@@ -80,7 +80,7 @@ const About: React.FC = () => {
               <div className={styles.btns}>
                 <a
                   className={`${homeStyles.btnAddStep} ${homeStyles.button}`}
-                  href="https://github.com/maikotrindade/mobile-tester-agent"
+                  href="https://github.com/plfmail/AImobileTest"
                   target="_blank"
                   rel="noopener noreferrer"
                 >

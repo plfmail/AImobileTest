@@ -2,7 +2,7 @@
 
 The badges at the top of [README.md](../README.md) are a mix of **static** (always render) and **dynamic** (need infrastructure). Static badges work immediately. Dynamic badges (Build, Tests) require GitHub Actions workflows in this repo.
 
-Repo: `maikotrindade/mobile-tester-agent`
+Repo: `plfmail/AImobileTest`
 
 ---
 
@@ -130,11 +130,11 @@ Open the **Actions** tab on GitHub. After the first run, the badges go green/red
 Drop these in if useful:
 
 ```markdown
-[![codecov](https://codecov.io/gh/maikotrindade/mobile-tester-agent/branch/main/graph/badge.svg)](https://codecov.io/gh/maikotrindade/mobile-tester-agent)
-[![Last commit](https://img.shields.io/github/last-commit/maikotrindade/mobile-tester-agent)](https://github.com/maikotrindade/mobile-tester-agent/commits/main)
-[![Issues](https://img.shields.io/github/issues/maikotrindade/mobile-tester-agent)](https://github.com/maikotrindade/mobile-tester-agent/issues)
-[![Stars](https://img.shields.io/github/stars/maikotrindade/mobile-tester-agent?style=social)](https://github.com/maikotrindade/mobile-tester-agent/stargazers)
-[![Release](https://img.shields.io/github/v/release/maikotrindade/mobile-tester-agent)](https://github.com/maikotrindade/mobile-tester-agent/releases)
+[![codecov](https://codecov.io/gh/plfmail/AImobileTest/branch/main/graph/badge.svg)](https://codecov.io/gh/plfmail/AImobileTest)
+[![Last commit](https://img.shields.io/github/last-commit/plfmail/AImobileTest)](https://github.com/plfmail/AImobileTest/commits/main)
+[![Issues](https://img.shields.io/github/issues/plfmail/AImobileTest)](https://github.com/plfmail/AImobileTest/issues)
+[![Stars](https://img.shields.io/github/stars/plfmail/AImobileTest?style=social)](https://github.com/plfmail/AImobileTest/stargazers)
+[![Release](https://img.shields.io/github/v/release/plfmail/AImobileTest)](https://github.com/plfmail/AImobileTest/releases)
 ```
 
 - **codecov** also requires CI: run coverage in the test workflow and upload via `codecov/codecov-action@v4`.

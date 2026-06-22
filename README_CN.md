@@ -19,7 +19,7 @@ AIGC:
 [![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev)
 [![Vite](https://img.shields.io/badge/Vite-7-646CFF?logo=vite&logoColor=white)](https://vitejs.dev)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/maikotrindade/mobile-tester-agent/pulls)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/plfmail/AImobileTest/pulls)
 
 面向 **Android、iOS 和 React Native** 的 AI 驱动 UI 测试自动化 —— 用自然语言编写测试场景，让由 [Koog](https://docs.koog.ai) 驱动的 LLM 智能体操控真实设备或模拟器。
 
@@ -103,13 +103,13 @@ flowchart LR
 ## 参考资料
 
 * [Koog 文档](https://docs.koog.ai) — 驱动 LLM ↔ 工具循环的智能体框架
-* [使用 Koog 和 Kotlin 构建 AI 移动测试智能体](https://maikotrindade.com/ai/kotlin/android/development/agents/2025/08/19/building-agentic-ai-mobile-tester-koog-kotlin.html) — 本项目背后的博客文章
-* [mobile-tester-agent-sample-app](https://github.com/maikotrindade/mobile-tester-agent-sample-app) — 用于测试的示例 Android 应用
-* [如何真正测试自主 AI 智能体](https://maikotrindade.com/ai-agents/testing/2026/05/20/testing-autonomous-ai-agents.html)
+* [使用 Koog 和 Kotlin 构建 AI 移动测试智能体](https://www.cnblogs.com/panlifeng/p/20679844) — 本项目背后的博客文章
+* [mobile-tester-agent-sample-app](https://github.com/plfmail/AImobileTest) — 用于测试的示例 Android 应用
+* [如何真正测试自主 AI 智能体](https://www.cnblogs.com/panlifeng/p/20679844)
 
 ---
 
 ## 许可证
 
-基于 [MIT License](LICENSE) 发布。© 2026 Maiko Trindade。
+基于 [MIT License](LICENSE) 发布。© 2026lifengpan
 *（内容由AI生成，仅供参考）*

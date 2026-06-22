@@ -30,7 +30,7 @@ If the device shows `offline`, run `adb kill-server && adb start-server`. The ba
 ## 2. Clone & configure environment
 
 ```bash
-git clone https://github.com/maikotrindade/mobile-tester-agent.git
+git clone https://github.com/plfmail/AImobileTest.git
 cd mobile-tester-agent
 ```
 

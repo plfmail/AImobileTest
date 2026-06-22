@@ -6,7 +6,7 @@ export function Footer() {
   return (
     <footer className={styles.footer}>
       <p>
-        {t('footer.madeWith')} <a href="https://github.com/maikotrindade" target="_blank" rel="noopener noreferrer">Maiko Trindade</a>
+        {t('footer.madeWith')} <a href="https://github.com/plfmail/AImobileTest" target="_blank" rel="noopener noreferrer">Maiko Trindade</a>
       </p>
     </footer>
   );
